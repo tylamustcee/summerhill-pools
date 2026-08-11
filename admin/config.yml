@@ -1,0 +1,77 @@
+backend:
+  name: github
+  repo: tylamustcee/summerhill-pools
+  branch: main
+
+# Uses Netlify as the OAuth relay (Site configuration > Access & Security > OAuth
+# > Authentication Providers). Not the deprecated Identity/Git Gateway combo --
+# this is a separate, still-supported feature. No base_url needed when the CMS
+# is served from the same site that has the provider installed.
+
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
+
+# Scope is deliberately limited to exactly two things: Shop products and
+# Buyers Guide blog posts. Nothing else on the site is editable from here.
+collections:
+  - name: "products"
+    label: "Shop Products"
+    label_singular: "Product"
+    folder: "content/products"
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    summary: "{{title}} — {{category}}"
+    sortable_fields: ["category", "order", "title"]
+    fields:
+      - { label: "Product Name", name: "title", widget: "string" }
+      - label: "Category"
+        name: "category"
+        widget: "select"
+        options:
+          - { label: "Equipment", value: "equipment" }
+          - { label: "Chemicals", value: "chemicals" }
+          - { label: "Accessories", value: "accessories" }
+      - label: "Price (AUD)"
+        name: "price"
+        widget: "string"
+        default: "TBC"
+        hint: "Enter a plain number like 449.00, or leave as TBC if not priced yet"
+      - { label: "Short Description", name: "description", widget: "text" }
+      - label: "Display Order"
+        name: "order"
+        widget: "number"
+        default: 1
+        hint: "Lower numbers show first within the category"
+      - label: "Product Photo"
+        name: "image"
+        widget: "image"
+        required: false
+        hint: "Optional. Leave blank to show a placeholder icon instead"
+
+  - name: "blog"
+    label: "Buyers Guide Posts"
+    label_singular: "Post"
+    folder: "content/blog"
+    create: true
+    delete: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    summary: "{{title}} — {{date}}"
+    sortable_fields: ["date", "title"]
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - label: "Publish Date"
+        name: "date"
+        widget: "datetime"
+        default: ""
+      - label: "Cover Image"
+        name: "image"
+        widget: "image"
+        required: false
+      - label: "Excerpt"
+        name: "excerpt"
+        widget: "text"
+        hint: "Short summary shown on the Buyers Guide listing page"
+      - label: "Post Content"
+        name: "body"
+        widget: "markdown"

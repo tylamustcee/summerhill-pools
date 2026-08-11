@@ -1,0 +1,107 @@
+/* =========================================
+   SUMMERHILL POOLS CONTACT PAGE STYLES
+   ========================================= */
+
+.contact-section { padding-top: 5rem; padding-bottom: 5rem; }
+
+.contact__grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 5rem;
+  align-items: start;
+}
+
+.contact__form-wrap {
+  background: var(--white);
+}
+
+.quote-form .form__success {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: #f0f9f7;
+  border-left: 3px solid var(--teal);
+  color: var(--teal);
+  margin-top: 1.5rem;
+}
+.quote-form .form__success p {
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.contact__info-block {
+  background: var(--off-white);
+  padding: 2.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.contact__detail-item {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  margin-bottom: 1.2rem;
+  padding-bottom: 1.2rem;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+.contact__detail-item:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+.contact__detail-icon {
+  width: 36px;
+  height: 36px;
+  background: var(--teal);
+  color: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.contact__detail-label {
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--blush);
+  margin-bottom: 0.2rem;
+}
+.contact__detail-value {
+  font-size: 0.9rem;
+  color: var(--dark);
+  display: block;
+  line-height: 1.5;
+}
+a.contact__detail-value:hover { color: var(--teal); }
+
+.contact__licence {
+  padding: 1.5rem;
+  border: 1px solid var(--lavender);
+  margin-bottom: 1.5rem;
+}
+
+.contact__socials {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.contact__social {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 0.82rem;
+  color: var(--text-light);
+  transition: color var(--transition);
+}
+.contact__social:hover { color: var(--teal); }
+
+.map-wrap { line-height: 0; }
+
+@media (max-width: 900px) {
+  .contact__grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+}
